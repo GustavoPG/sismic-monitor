@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(New-Item -ItemType Directory -Path \"C:\\\\GPARADA\\\\git\\\\sismic-monitor\\\\src\\\\components\" -Force)",
+      "Bash(New-Item -ItemType Directory -Path \"C:\\\\GPARADA\\\\git\\\\sismic-monitor\\\\src\\\\hooks\" -Force)",
+      "Bash(New-Item -ItemType Directory -Path \"C:\\\\GPARADA\\\\git\\\\sismic-monitor\\\\src\\\\utils\" -Force)",
+      "Bash(Write-Output \"Directories created\")",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173)"
+    ]
+  }
+}
