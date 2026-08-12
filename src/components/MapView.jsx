@@ -15,8 +15,11 @@ function MapController({ selectedEq }) {
 function LoadingOverlay({ isLoading }) {
   if (!isLoading) return null;
   return (
-    <div className="absolute top-0 left-0 right-0 z-[500] h-0.5">
-      <div className="h-full bg-[#00d4ff] animate-[shimmer_1.5s_ease-in-out_infinite] origin-left" />
+    <div className="absolute top-0 left-0 right-0 z-[500] h-0.5 overflow-hidden">
+      <div
+        className="absolute h-full bg-gradient-to-r from-transparent via-[#00d4ff] to-transparent"
+        style={{ animation: 'loading-slide 1.4s ease-in-out infinite', width: '55%' }}
+      />
     </div>
   );
 }

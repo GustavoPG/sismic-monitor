@@ -26,6 +26,7 @@ export function getMarkerRadius(magnitude) {
 
 export function formatRelativeTime(timestamp) {
   const diff = Date.now() - timestamp;
+  if (diff < 0) return 'Ahora';
   const mins = Math.floor(diff / 60_000);
   const hours = Math.floor(mins / 60);
   const days = Math.floor(hours / 24);

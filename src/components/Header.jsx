@@ -2,7 +2,7 @@ import { formatRelativeTime } from '../utils/earthquakeUtils';
 
 export default function Header({ earthquakes, isLoading, lastUpdated }) {
   const maxMag = earthquakes.length
-    ? Math.max(...earthquakes.map(e => e.properties.mag ?? 0)).toFixed(1)
+    ? earthquakes.reduce((max, e) => Math.max(max, e.properties.mag ?? 0), 0).toFixed(1)
     : '—';
 
   return (

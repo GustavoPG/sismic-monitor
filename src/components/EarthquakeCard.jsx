@@ -1,12 +1,19 @@
+import { useRef, useEffect } from 'react';
 import { getMagnitudeColor, getMagnitudeLabel, formatRelativeTime, formatCoords } from '../utils/earthquakeUtils';
 
 export default function EarthquakeCard({ earthquake, isSelected, onSelect }) {
+  const ref = useRef(null);
   const [lon, lat, depth] = earthquake.geometry.coordinates;
   const mag = earthquake.properties.mag ?? 0;
   const color = getMagnitudeColor(mag);
 
+  useEffect(() => {
+    if (isSelected) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [isSelected]);
+
   return (
     <button
+      ref={ref}
       onClick={() => onSelect(earthquake)}
       className={`w-full text-left p-3 rounded-xl transition-all mb-1.5 border group ${
         isSelected

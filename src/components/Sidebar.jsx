@@ -2,6 +2,7 @@ import { useState } from 'react';
 import FilterPanel from './FilterPanel';
 import StatsChart from './StatsChart';
 import EarthquakeList from './EarthquakeList';
+import EarthquakeDetail from './EarthquakeDetail';
 
 export default function Sidebar({ earthquakes, filters, setFilters, selectedEq, onSelect }) {
   const [sort, setSort] = useState('time');
@@ -17,6 +18,12 @@ export default function Sidebar({ earthquakes, filters, setFilters, selectedEq, 
         sort={sort}
         setSort={setSort}
       />
+      {selectedEq && (
+        <EarthquakeDetail
+          earthquake={selectedEq}
+          onClose={() => onSelect(selectedEq)}
+        />
+      )}
     </aside>
   );
 }
