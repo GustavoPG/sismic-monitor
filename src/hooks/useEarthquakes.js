@@ -1,9 +1,13 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { useDebounce } from './useDebounce';
 
 const API = 'https://earthquake.usgs.gov/fdsnws/event/1/query';
 const PERIOD_HOURS = { hour: 1, day: 24, week: 168, month: 720 };
+const PERIOD_LIMITS = { hour: 300, day: 500, week: 1000, month: 1000 };
 
-export function useEarthquakes({ minMagnitude = 2.5, period = 'day', limit = 300 } = {}) {
+export function useEarthquakes({ minMagnitude = 2.5, period = 'day' } = {}) {
+  const debouncedMinMag = useDebounce(minMagnitude, 350);
+
   const [earthquakes, setEarthquakes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -19,8 +23,9 @@ export function useEarthquakes({ minMagnitude = 2.5, period = 'day', limit = 300
     try {
       const now = new Date();
       const hours = PERIOD_HOURS[period] ?? 24;
+      const limit = PERIOD_LIMITS[period] ?? 500;
       const starttime = new Date(now - hours * 3_600_000).toISOString();
-      const url = `${API}?format=geojson&orderby=time&limit=${limit}&minmagnitude=${minMagnitude}&starttime=${starttime}`;
+      const url = `${API}?format=geojson&orderby=time&limit=${limit}&minmagnitude=${debouncedMinMag}&starttime=${starttime}`;
 
       const res = await fetch(url, { signal: controller.signal });
       if (!res.ok) throw new Error(`Error HTTP ${res.status}`);
@@ -29,11 +34,11 @@ export function useEarthquakes({ minMagnitude = 2.5, period = 'day', limit = 300
       setLastUpdated(new Date());
       setError(null);
     } catch (e) {
-      if (e.name !== 'AbortError') setError(e.message);
+      if (e.name !== 'AbortError') setError(e.message || 'Error de conexión');
     } finally {
       if (!controller.signal.aborted) setIsLoading(false);
     }
-  }, [minMagnitude, period, limit]);
+  }, [debouncedMinMag, period]);
 
   useEffect(() => {
     fetchData();
