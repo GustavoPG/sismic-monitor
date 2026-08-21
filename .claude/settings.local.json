@@ -7,7 +7,14 @@
       "Bash(New-Item -ItemType Directory -Path \"C:\\\\GPARADA\\\\git\\\\sismic-monitor\\\\src\\\\utils\" -Force)",
       "Bash(Write-Output \"Directories created\")",
       "Bash(npm run *)",
-      "Bash(curl -s http://localhost:5173)"
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(npm uninstall *)",
+      "Bash(findstr \"plugin-react\")",
+      "Bash(npx vite *)",
+      "Bash(exit 0)",
+      "Bash(Start-Sleep -Seconds 5)",
+      "Bash(Get-Content \"C:\\\\Users\\\\gparada\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--GPARADA-git-sismic-monitor\\\\9c4bf959-beb4-45ff-bb57-d126d101fdf3\\\\tasks\\\\bmpw9n4hn.output\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Receive-Job *)"
     ]
   }
 }
